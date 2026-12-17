@@ -4,6 +4,12 @@
 # Makefile build outputs
 /bin/*
 !/bin/.gitkeep
+/docs/build/
+/packages/DEB/
+/packages/RPM/
+
+# Local editor settings and documentation tooling
+.vscode/
 
 # Object files
 *.o

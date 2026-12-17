@@ -53,6 +53,9 @@ for invalid arguments and `LFDS_NO_MEMORY` if internal allocation fails.
 ```sh
 make
 make test
+make docs
+make docs-pdf
+make package
 ```
 
 `make` creates both `lib/liblfds.a` (static) and `lib/liblfds.so` (shared).
@@ -63,3 +66,32 @@ cc -Iinclude app.c -Llib -llfds -o app
 ```
 
 The API is declared in [`include/lfds.h`](include/lfds.h).
+The Sphinx documentation is in [`docs/source/`](docs/source/) and is generated
+at `docs/build/html/`. Use `make docs-pdf` to generate
+`docs/build/latex/lfds.pdf`. The Ubuntu and Red Hat installers also install
+the Doxygen tool needed to extract source comments and the LaTeX toolchain
+needed for the PDF build. Install Sphinx and Breathe manually with
+`python -m pip install -r docs/requirements.txt` and install Doxygen using the
+system package manager; run `make docs` or `sh docs/build.sh` to build the
+documentation.
+
+Platform installers are provided for Ubuntu and Red Hat-family distributions:
+
+```sh
+sh scripts/install-sphinx-ubuntu.sh
+# or
+sh scripts/install-sphinx-redhat.sh
+```
+
+They install Python and LaTeX tooling using the distribution package manager,
+create a project-local `.venv`, and install the Sphinx requirements declared
+in `docs/requirements.txt`.
+
+Native Debian and RPM package definitions and build instructions are in
+[`packages/`](packages/). `make package-deb` and `make package-rpm` build
+individual formats; `make package-deb` writes DEB packages to `packages/DEB/`
+and `make package-rpm` writes RPM packages to `packages/RPM/`; `make package`
+builds both formats into their respective directories. Install native package
+build tools with `sh scripts/install-package-tools-ubuntu.sh` on apt-based
+systems or `sh scripts/install-package-tools-redhat.sh` on Red Hat-family
+systems; either script installs the tools for both package formats.

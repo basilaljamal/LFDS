@@ -1,0 +1,10 @@
+Package: lfds
+Version: @VERSION@
+Section: libs
+Priority: optional
+Architecture: @ARCH@
+Depends: libc6
+Maintainer: Basil Aljamal
+Description: C11 lock-free data structures library
+ LFDS provides concurrent queues, stacks, maps, and related data structures
+ for C11 applications.
