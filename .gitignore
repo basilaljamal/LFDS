@@ -1,6 +1,10 @@
 # Prerequisites
 *.d
 
+# Makefile build outputs
+/bin/*
+!/bin/.gitkeep
+
 # Object files
 *.o
 *.ko
